@@ -71,3 +71,7 @@ alias weather="curl -s wttr.in/?format=3"
 # Machine-local: secrets, per-host PATH, work-only env vars.
 # install.sh seeds this file from existing ~/.zshrc / ~/.bashrc on first run.
 [ -f "$HOME/.shellrc.local" ] && source "$HOME/.shellrc.local"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/haotang/.local/bin:$PATH"

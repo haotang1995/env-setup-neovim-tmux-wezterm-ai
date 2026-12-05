@@ -118,3 +118,7 @@ fi
 if [ -x /usr/bin/zsh ] && [ -z "$ZSH_VERSION" ]; then
   exec /usr/bin/zsh -l
 fi
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/haotang/.local/bin:$PATH"

@@ -6,15 +6,27 @@ local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 local act = wezterm.action
 
+local is_mac = wezterm.target_triple:find("darwin") ~= nil
+local is_windows = wezterm.target_triple:find("windows") ~= nil
+local is_linux = wezterm.target_triple:find("linux") ~= nil
+
 ---------------------------------------------------------------------------
 -- Font
 ---------------------------------------------------------------------------
-config.font = wezterm.font("JetBrains Mono", { weight = "Regular" })
+-- CJK fallback. Without one, macOS falls back to Apple SD Gothic Neo
+-- (Korean), which lacks simplified-only Han (师 请 绿 签 …) and draws boxes.
+-- PingFang SC is not discoverable by WezTerm on macOS; Hiragino Sans GB is.
+-- Check coverage with: wezterm ls-fonts --text '老师请绿卡签'
+local cjk_font = is_mac and "Hiragino Sans GB"
+	or is_windows and "Microsoft YaHei" -- ships with Win10/11
+	or "Noto Sans CJK SC" -- Linux: fonts-noto-cjk / google-noto-sans-cjk-fonts
+
 -- Nerd Font symbols fallback (if JetBrains Mono Nerd Font is installed,
 -- WezTerm picks up glyphs automatically; otherwise this explicit fallback helps)
 config.font = wezterm.font_with_fallback({
 	{ family = "JetBrains Mono", weight = "Regular" },
 	{ family = "Symbols Nerd Font Mono" },
+	{ family = cjk_font },
 })
 config.font_size = 17.0 -- adjust to taste (your iTerm2 was 21pt Monaco)
 config.line_height = 1.0
@@ -109,12 +121,8 @@ config.audible_bell = "Disabled"
 config.scrollback_lines = 10000
 
 ---------------------------------------------------------------------------
--- Platform-specific settings
+-- Platform-specific settings (is_mac / is_windows / is_linux defined at top)
 ---------------------------------------------------------------------------
-local is_mac = wezterm.target_triple:find("darwin") ~= nil
-local is_windows = wezterm.target_triple:find("windows") ~= nil
-local is_linux = wezterm.target_triple:find("linux") ~= nil
-
 if is_mac then
 	config.font_size = 17.0
 	-- macOS: use Option as Meta (for Alt+key bindings in Neovim/tmux)

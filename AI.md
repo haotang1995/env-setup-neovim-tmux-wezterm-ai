@@ -157,6 +157,13 @@ nvim-config/                     ← Neovim config  (→ ~/.config/nvim/)
 - **Windows:** auto-launches into `WSL:Ubuntu` via `default_domain`.
 - **Font:** JetBrains Mono + Symbols Nerd Font Mono fallback.
   Sizes: 17pt Mac, 14pt Windows, 15pt Linux.
+- **CJK fallback** is explicit per platform: Hiragino Sans GB (macOS),
+  Microsoft YaHei (Windows), Noto Sans CJK SC (Linux). Without it, macOS
+  falls back to Apple SD Gothic Neo (Korean), which has no simplified-only
+  characters (师, 请, 绿, 签, …), so they draw as boxes. WezTerm 20240203
+  cannot find PingFang SC by name on macOS. Check with
+  `wezterm ls-fonts --text '老师请绿卡签'`: every character should list
+  the CJK font, and there should be no `No fonts contain glyphs` warning.
 - **Colors:** ported from iTerm2 "G33" profile (black bg, gray fg, classic ANSI).
 - **New tab:** `Cmd+Shift+T` (macOS) / `Ctrl+Shift+T` (Windows/Linux).
 - **Move tab left/right:** `Cmd+Shift+Left/Right` (macOS) / `Ctrl+Shift+Left/Right` (Windows/Linux).
